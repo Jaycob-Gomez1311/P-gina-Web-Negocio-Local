@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Página oficial de COLMADO CASA LLENA GUANCHO III. Servicios y productos de calidad en LOS ALCARRIZOS.">
+<meta name="author" content="Jaycob Ricardo Gómez Ortiz">
+<title>COLMADO CASA LLENA GUANCHO III</title>
+
+<style>
+
+:root{
+    --color-primario:#1e3a8a;
+    --color-secundario:#f59e0b;
+    --color-fondo:#f4f4f4;
+    --color-texto:#222;
+    --radio:12px;
+    --sombra:0 4px 10px rgba(0,0,0,0.1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--color-fondo);
+    color:var(--color-texto);
+    line-height:1.6;
+}
+
+.skip-link{
+    position:absolute;
+    top:-40px;
+    left:10px;
+    background:var(--color-secundario);
+    padding:8px;
+    border-radius:var(--radio);
+    z-index:1000;
+}
+.skip-link:focus{
+    top:10px;
+}
+
+header{
+    background:var(--color-primario);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:bold;
+    animation:fadeBounce 1.2s ease;
+}
+
+.logo-img{
+    width:180px;
+    display:block;
+    margin:0 auto 10px auto;
+    animation: aparecerLogo 1.5s ease;
+}
+
+/* NUEVO: menú de navegación */
+nav{
+background:#163172;
+padding:10px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+text-decoration:underline;
+}
+
+@keyframes aparecerLogo{
+0%{opacity:0; transform:translateY(-40px);}
+60%{opacity:1; transform:translateY(10px);}
+100%{transform:translateY(0);}
+}
+
+@keyframes fadeBounce{
+0%{opacity:0; transform:translateY(-20px);}
+60%{opacity:1; transform:translateY(10px);}
+100%{transform:translateY(0);}
+}
+
+section{
+    padding:40px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+h1,h2,h3{
+    margin-bottom:15px;
+}
+
+.galeria{
+    display:grid;
+    gap:15px;
+}
+
+.galeria img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:var(--radio);
+    box-shadow:var(--sombra);
+}
+
+.catalogo{
+    display:grid;
+    gap:20px;
+}
+
+.item{
+    background:white;
+    padding:20px;
+    border-radius:var(--radio);
+    box-shadow:var(--sombra);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.item img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:var(--radio);
+    margin-bottom:10px;
+}
+
+.precio{
+    font-weight:bold;
+    color:var(--color-secundario);
+}
+
+button{
+    background:var(--color-secundario);
+    border:none;
+    padding:10px;
+    border-radius:var(--radio);
+    cursor:pointer;
+}
+
+button:hover{opacity:0.9;}
+button:active{transform:scale(0.97);}
+button:focus{outline:3px solid var(--color-primario);}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, textarea, select{
+    padding:10px;
+    border-radius:var(--radio);
+    border:1px solid #ccc;
+}
+
+input:focus, textarea:focus{
+    outline:2px solid var(--color-secundario);
+}
+
+.icono-whatsapp{
+    width:60px;
+    margin-top:10px;
+    transition:transform 0.3s ease;
+}
+
+.icono-whatsapp:hover{transform:scale(1.15);}
+.icono-whatsapp:active{transform:scale(0.95);}
+
+@media(min-width:768px){
+.catalogo{grid-template-columns:repeat(3,1fr);}
+.galeria{grid-template-columns:repeat(3,1fr);}
+}
+
+.mapa iframe{
+width:100%;
+height:300px;
+border:0;
+border-radius:var(--radio);
+box-shadow:var(--sombra);
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-contenido{
+background:white;
+padding:25px;
+border-radius:var(--radio);
+width:340px;
+box-shadow:var(--sombra);
+display:flex;
+flex-direction:column;
+gap:10px;
+position:relative;
+}
+
+.modal-contenido label{
+font-weight:bold;
+}
+
+.modal-contenido input,
+.modal-contenido select{
+width:100%;
+}
+
+.cerrar{
+position:absolute;
+right:15px;
+top:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+footer{
+background:var(--color-primario);
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="#productos" class="skip-link">Saltar al contenido</a>
+
+<header>
+<img src="img/logo.png" alt="Logo del Colmado Casa Llena Guancho III" class="logo-img">
+<div class="logo">COLMADO CASA LLENA GUANCHO III</div>
+</header>
+
+<!-- NUEVO MENÚ -->
+<nav>
+<a href="#productos">Productos</a>
+<a href="#contacto">Contacto</a>
+<a href="#ubicacion">Ubicación</a>
+</nav>
+
+<main id="contenido">
+
+<section>
+<h1>¿Quiénes somos?</h1>
+<p>Somos un colmado en el Barrio Lebroncito, no solo vendemos productos frescos y a buen precio, sino que buscamos la forma de servir y ayudar a la comunidad.</p>
+</section>
+
+<section>
+<h2>Misión</h2>
+<p>Ofrecer productos básicos y de uso diario a los vecinos del barrio, con precios accesibles, buen trato y un servicio rápido.</p>
+
+<h2>Visión</h2>
+<p>Mantenernos como un colmado confiable para la comunidad y seguir mejorando nuestro servicio.</p>
+</section>
+
+<section>
+<h2>Sobre mí / Responsable del proyecto</h2>
+<img src="img/Jaycob_Gómez.jpg" alt="Fotografía de Jaycob Ricardo Gómez Ortiz en el interior del Colmado Casa Llena Guancho III" width="200" style="border-radius:50%; box-shadow:var(--sombra);">
+<p>Soy Jaycob Ricardo Gómez Ortiz, estudiante de Informática en la UASD, 26 años. Me gusta leer y se puede decir que amo escribir e incluso tengo algunas historias en proceso de creación.</p>
+</section>
+
+<section> 
+<h2>Galería del negocio</h2> 
+<div class="galeria"> 
+
+<figure>
+<img src="img/foto1.jpg" alt="Fachada exterior del COLMADO CASA LLENA GUANCHO III">
+<figcaption>Fachada exterior del colmado.</figcaption>
+</figure>
+
+<figure>
+<img src="img/foto2.jpg" alt="Interior del COLMADO CASA LLENA GUANCHO III parte 1">
+<figcaption>Interior del negocio con estantes de productos.</figcaption>
+</figure>
+
+<figure>
+<img src="img/foto3.jpg" alt="Interior del COLMADO CASA LLENA GUANCHO III parte 2">
+<figcaption>Interior del negocio con estantes de productos más amplios.</figcaption>
+</figure>
+
+<figure>
+<img src="img/foto4.jpg" alt="Interior del COLMADO CASA LLENA GUANCHO III parte 3">
+<figcaption>Zona donde se encuentran bebidas y mercancía.</figcaption>
+</figure>
+
+<figure>
+<img src="img/foto5.jpg" alt="Patio del COLMADO CASA LLENA GUANCHO III">
+<figcaption>Patio del colmado donde se ubican los botellones.</figcaption>
+</figure>
+
+</div> 
+</section>
+
+<section id="productos">
+
+<h2>Nuestros Servicios / Productos</h2>
+
+<div class="catalogo">
+
+<div class="item">
+<img src="img/servicio1.jpg" alt="Máquina para procesar las recargas teléfonicas">
+<h3>Recargas</h3>
+<p>Recargas de compañías telefónicas dominicanas.</p>
+<p class="precio">$50 - $1000</p>
+<button onclick="abrirRecarga()">Comprar</button>
+</div>
+
+<div class="item">
+<img src="img/producto1.jpg" alt="Diversos viveres">
+<h3>Viveres</h3>
+<p>Diversos viveres como plátanos, yuca, batatas, etc.</p>
+<button onclick="abrirProducto('Viveres')">Comprar</button>
+</div>
+
+<div class="item">
+<img src="img/producto2.jpg" alt="Diversas frutas">
+<h3>Frutas</h3>
+<p>Diversas frutas como sandías, bananas, limones, naranjas, etc.</p>
+<button onclick="abrirProducto('Frutas')">Comprar</button>
+</div>
+
+<div class="item">
+<img src="img/producto3.jpg" alt="Bebidas frías">
+<h3>Bebidas</h3>
+<p>Bebidas distintas, desde refrescos, jugos naturales, agua saborizada, etc.</p>
+<button onclick="abrirProducto('Bebidas')">Comprar</button>
+</div>
+
+<div class="item">
+<img src="img/producto4.jpg" alt="Diversas especias">
+<h3>Especias</h3>
+<p>Especias como canela, romero, malagueta, clavo dulce, etc.</p>
+<button onclick="abrirProducto('Especias')">Comprar</button>
+</div>
+
+<div class="item">
+<img src="img/producto5.jpg" alt="Diversas carnes">
+<h3>Carne</h3>
+<p>Distintas carnes como la de pollo, vaca, cerdo, así como diferentes derivados como huevos, jamón, chuleta, yogurt, queso.</p>
+<button onclick="abrirProducto('Carne')">Comprar</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>Clientes atendidos</h2>
+<p id="contador">Hemos servido a +0 clientes felices este mes.</p>
+</section>
+
+<section id="contacto">
+<h2>Contáctanos</h2>
+
+<form>
+
+<label>Nombre</label>
+<input type="text" required>
+
+<label>Correo</label>
+<input type="email" required>
+
+<label>Mensaje</label>
+<textarea rows="4" required></textarea>
+
+<button type="submit">Enviar mensaje</button>
+
+</form>
+
+<h3>Pedidos por WhatsApp</h3>
+
+<a href="https://wa.me/18498556089" target="_blank">
+<img src="img/whatsapp.png" alt="Icono de WhatsApp para contactar con el colmado" class="icono-whatsapp">
+</a>
+
+</section>
+
+<section class="mapa" id="ubicacion">
+<h2>Ubicación</h2>
+
+<iframe src="https://www.google.com/maps/embed?pb=!3m2!1ses!2sdo!4v1772732257149!5m2!1ses!2sdo!6m8!1m7!1sMMzEpILB_Ar5ud3M8fwM2g!2m2!1d18.53208129314945!2d-70.03528806075094!3f168.74618253900917!4f0.3903986211942936!5f0.7820865974627469"></iframe>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 COLMADO CASA LLENA GUANCHO III - Proyecto Académico</p>
+</footer>
+
+<!-- MODAL RECARGA -->
+
+<div class="modal" id="modalRecarga">
+<div class="modal-contenido">
+
+<span class="cerrar" onclick="cerrarModal()">X</span>
+
+<h3>Recarga Telefónica</h3>
+
+<label>Compañía</label>
+<select>
+<option>CLARO</option>
+<option>ALTICE</option>
+<option>VIVA</option>
+</select>
+
+<label>Número de teléfono</label>
+<input type="tel" id="telefono" required>
+
+<label>Monto</label>
+<select>
+<option>50</option>
+<option>100</option>
+<option>200</option>
+<option>500</option>
+<option>1000</option>
+</select>
+
+<button onclick="confirmarRecarga()">Confirmar</button>
+
+</div>
+</div>
+
+<div class="modal" id="modalProducto">
+<div class="modal-contenido">
+
+<span class="cerrar" onclick="cerrarModal()">X</span>
+
+<h3 id="tituloProducto"></h3>
+
+<label>Nombre del producto</label>
+<input type="text" id="nombreProducto" placeholder="Ej: Plátano, Coca Cola">
+
+<label>Cantidad en pesos</label>
+<input type="number" id="precioProducto" placeholder="Ej: 50">
+
+<button onclick="confirmarProducto()">Comprar</button>
+
+</div>
+</div>
+
+<script>
+
+let clientes = localStorage.getItem("clientes");
+
+if(clientes == null){
+clientes = 0;
+}
+
+clientes = parseInt(clientes);
+
+actualizarContador();
+
+function actualizarContador(){
+
+document.getElementById("contador").textContent =
+"Hemos servido a +" + clientes + " clientes felices este mes.";
+
+}
+
+function cerrarModal(){
+
+document.getElementById("modalRecarga").style.display="none";
+document.getElementById("modalProducto").style.display="none";
+
+}
+
+function abrirRecarga(){
+
+document.getElementById("modalRecarga").style.display="flex";
+
+}
+
+function confirmarRecarga(){
+
+let telefono=document.getElementById("telefono").value;
+
+if(telefono===""){
+alert("Introduce el número de teléfono");
+return;
+}
+
+clientes++;
+
+localStorage.setItem("clientes",clientes);
+
+actualizarContador();
+
+cerrarModal();
+
+document.getElementById("telefono").value="";
+
+alert("Recarga solicitada correctamente ✔");
+
+}
+
+function abrirProducto(nombre){
+
+document.getElementById("tituloProducto").textContent="Comprar "+nombre;
+
+document.getElementById("modalProducto").style.display="flex";
+
+}
+
+function confirmarProducto(){
+
+let producto = document.getElementById("nombreProducto").value;
+let precio = document.getElementById("precioProducto").value;
+
+if(producto === "" || precio === ""){
+alert("Completa el producto y el monto");
+return;
+}
+
+clientes++;
+
+localStorage.setItem("clientes",clientes);
+
+actualizarContador();
+
+cerrarModal();
+
+document.getElementById("nombreProducto").value="";
+document.getElementById("precioProducto").value="";
+
+alert("Pedido de " + producto + " por $" + precio + " registrado ✔");
+
+}
+
+/* Para cerrar modal si se hace clic fuera */
+
+window.onclick = function(event){
+
+if(event.target.classList.contains("modal")){
+cerrarModal();
+}
+
+}
+
+</script>
+
+</body>
+</html>
